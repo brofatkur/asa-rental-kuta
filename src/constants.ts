@@ -9,8 +9,8 @@ export const WHATSAPP_PHONE_DISPLAY = "0851-7438-4244";
 export const MAPS_LINK = "https://maps.app.goo.gl/qFWue4FPBQtbbEoV8";
 
 export const OFFICE_NAME = "Kantor Kuta Hub";
-export const OPERATING_HOURS = "Buka Setiap Hari: 07.00 – 21.00 WITA";
-export const ADDRESS_TEXT = "Jl. Raya Kuta No.88, Kuta, Kabupaten Badung, Bali 80361 (Antar-Jemput Gratis Hotel Kuta, Legian & Bandara Ngurah Rai)";
+export const OPERATING_HOURS = "Buka Setiap Hari: 08.00 – 21.00 WITA";
+export const ADDRESS_TEXT = "Jl. Dewi Sartika no 2 Kuta, Bali.";
 
 export const PROMO_CODE = "ASAKUTA10";
 export const DISCOUNT_RATE = 0.10; // 10% Discount
@@ -314,7 +314,7 @@ export const FAQ_DATA = [
   {
     qId: "Kapan jam operasional ASA Rental Kuta?",
     qEn: "What are the operating hours of ASA Rental Kuta?",
-    aId: "Kami buka setiap hari mulai pukul 07.00 hingga 21.00 WITA untuk melayani pengantaran motor pagi hingga malam hari di area Kuta & sekitarnya.",
-    aEn: "We are open daily from 07:00 AM to 09:00 PM WITA for morning to evening scooter handovers across Kuta and surrounding areas."
+    aId: "Kami buka setiap hari mulai pukul 08.00 hingga 21.00 WITA untuk melayani pengantaran motor pagi hingga malam hari di area Kuta & sekitarnya.",
+    aEn: "We are open daily from 08:00 AM to 09:00 PM WITA for morning to evening scooter handovers across Kuta and surrounding areas."
   }
 ];

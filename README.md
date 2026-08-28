@@ -19,8 +19,8 @@ Landing page resmi berkonversi tinggi untuk **ASA Rental Motor Kuta** di area Ku
 ## 📍 Kontak & Lokasi Resmi
 
 - **Kantor**: Kantor Kuta Hub
-- **Jam Operasional**: Buka Setiap Hari (07.00 – 21.00 WITA)
-- **Alamat**: Jl. Raya Kuta No.88, Kuta, Kabupaten Badung, Bali 80361
+- **Jam Operasional**: Buka Setiap Hari (08.00 – 21.00 WITA)
+- **Alamat**: Jl. Dewi Sartika no 2 Kuta, Bali.
 - **WhatsApp**: [0851-7438-4244](https://wa.me/6285174384244)
 - **Google Maps**: [https://maps.app.goo.gl/qFWue4FPBQtbbEoV8](https://maps.app.goo.gl/qFWue4FPBQtbbEoV8)
 
