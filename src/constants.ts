@@ -4,13 +4,15 @@ export const BRAND_NAME = "ASA Rental Motor Kuta";
 export const BRAND_SHORT = "ASA Rental Kuta";
 export const BRAND_TAGLINE = "Sewa Motor Kuta, Legian, Seminyak & Bandara Bali (Diskon 10% PROMO)";
 
-export const WHATSAPP_NUMBER = "6285174384244";
-export const WHATSAPP_PHONE_DISPLAY = "0851-7438-4244";
+export const WHATSAPP_NUMBER = "6285173003683";
+export const WHATSAPP_PHONE_DISPLAY = "0851-7300-3683";
 export const MAPS_LINK = "https://maps.app.goo.gl/qFWue4FPBQtbbEoV8";
 
-export const OFFICE_NAME = "Kantor Kuta Hub";
+export const OFFICE_NAME = "PT ASA (Rental Resmi) - Kuta Hub";
 export const OPERATING_HOURS = "Buka Setiap Hari: 08.00 – 21.00 WITA";
-export const ADDRESS_TEXT = "Jl. Dewi Sartika no 2 Kuta, Bali.";
+export const ADDRESS_TEXT = "Jl. Dewi Sartika no 2 Kuta, Bali (100 meter dari pintu keluar Bandara Ngurah Rai)";
+export const LOCATION_DISTANCE_INFO = "100 meter dari pintu keluar Bandara Ngurah Rai Bali";
+export const GOJEK_RATE_NOTE = "Harga pengiriman di luar area Bandara dan sekitarnya akan dikonfirmasi admin (harga mengikuti tarif Gojek).";
 
 export const PROMO_CODE = "ASAKUTA10";
 export const DISCOUNT_RATE = 0.10; // 10% Discount
@@ -179,19 +181,42 @@ export const FLEET_DATA: Scooter[] = [
   },
 ];
 
-// Add-on Upsells Kuta (Layanan Antar Hotel & Perlengkapan)
+// Add-on Upsells Kuta & Bandara (Layanan Antar, Titip Koper, Shower & Perlengkapan)
 export const ADDON_ITEMS: AddonItem[] = [
   { 
-    id: 'antar_hotel', 
-    titleId: 'Antar-Jemput Hotel Kuta / Legian / Seminyak',
-    titleEn: 'Kuta / Legian / Seminyak Hotel Delivery',
+    id: 'antar_bandara', 
+    titleId: 'Gratis Antar-Jemput Bandara Ngurah Rai & Sekitarnya',
+    titleEn: 'Free Airport & Nearby Area Delivery',
     priceOriginal: 50000, 
     priceDiscounted: 0, 
     discountPercent: 100, 
     unit: 'GRATIS', 
-    noteId: 'Staf kami mengantarkan & mengambil motor langsung di lobi hotel / villa Anda',
-    noteEn: 'Our staff delivers and picks up the scooter directly at your hotel / villa lobby',
+    noteId: 'Antar-jemput gratis di Bandara Ngurah Rai & area sekitarnya (Luar area mengikuti tarif Gojek)',
+    noteEn: 'Free delivery around Ngurah Rai Airport (Outside area follows Gojek rates)',
     isPopular: true
+  },
+  { 
+    id: 'titip_koper', 
+    titleId: 'Penitipan Koper Safe Storage',
+    titleEn: 'Luggage Storage Facility',
+    priceOriginal: 100000, 
+    priceDiscounted: 70000, 
+    discountPercent: 30, 
+    unit: '/koper/hari', 
+    noteId: 'Penitipan koper aman 24 jam hanya 100m dari pintu keluar Bandara Ngurah Rai',
+    noteEn: 'Safe 24/7 luggage storage located 100m from Ngurah Rai Airport exit gate',
+    isPopular: true
+  },
+  { 
+    id: 'mandi_shower', 
+    titleId: 'Fasilitas Mandi & Fresh Up Shower',
+    titleEn: 'Fresh Up Shower & Rest Facility',
+    priceOriginal: 75000, 
+    priceDiscounted: 50000, 
+    discountPercent: 33, 
+    unit: '/orang', 
+    noteId: 'Fasilitas mandi segar: termasuk Handuk Bersih, Sabun, Pasta Gigi & Penutup Kepala (Shower Cap)',
+    noteEn: 'Fresh shower: includes Clean Towel, Soap, Toothpaste & Shower Cap'
   },
   { 
     id: 'helm_anak', 
@@ -203,17 +228,6 @@ export const ADDON_ITEMS: AddonItem[] = [
     unit: '/hari', 
     noteId: 'Helm khusus anak bersih & higienis untuk liburan keluarga di Kuta',
     noteEn: 'Clean, sanitized kids helmet for comfortable family trips in Kuta'
-  },
-  { 
-    id: 'jas_hujan_extra', 
-    titleId: 'Jas Hujan Ponco Premium Tambahan', 
-    titleEn: 'Extra Premium Raincoat',
-    priceOriginal: 25000, 
-    priceDiscounted: 15000, 
-    discountPercent: 40, 
-    unit: '/pcs', 
-    noteId: 'Jas hujan ponco berkualitas agar tetap kering saat hujan mendadak',
-    noteEn: 'High quality raincoat to stay dry during sudden tropical rain'
   }
 ];
 

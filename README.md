@@ -18,11 +18,16 @@ Landing page resmi berkonversi tinggi untuk **ASA Rental Motor Kuta** di area Ku
 
 ## 📍 Kontak & Lokasi Resmi
 
-- **Kantor**: Kantor Kuta Hub
+- **Perusahaan Legal**: PT ASA (Rental Resmi)
+- **WhatsApp Resmi**: [0851-7300-3683](https://wa.me/6285173003683)
 - **Jam Operasional**: Buka Setiap Hari (08.00 – 21.00 WITA)
-- **Alamat**: Jl. Dewi Sartika no 2 Kuta, Bali.
-- **WhatsApp**: [0851-7438-4244](https://wa.me/6285174384244)
-- **Google Maps**: [https://maps.app.goo.gl/qFWue4FPBQtbbEoV8](https://maps.app.goo.gl/qFWue4FPBQtbbEoV8)
+- **Alamat**: Jl. Dewi Sartika no 2 Kuta, Bali (100 meter dari pintu keluar Bandara Ngurah Rai)
+- **Pengantaran Gratis**: Area Bandara Ngurah Rai & sekitarnya (Luar area mengikuti tarif Gojek)
+- **Ketentuan Sewa**: 1 Hari Sewa = Full 24 Jam
+- **Add-on Fasilitas**:
+  - Penitipan Koper Safe Storage: Rp 70.000 / koper / hari (Kalkulasi otomatis)
+  - Fresh Up Shower Facility: Rp 50.000 / orang (Lengkap Handuk, Sabun, Pasta Gigi, Penutup Kepala)
+- **Layanan CS**: Ramah & Staf Lancar Berbahasa Inggris (English Speaking Staff)
 
 ## 🛠️ Menjalankan di Komputer Lokal
 

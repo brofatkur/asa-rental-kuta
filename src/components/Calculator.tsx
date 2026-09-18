@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { 
   Calculator as CalcIcon, Check, Sparkles, Zap, 
-  Clock, Calendar, MessageCircle, BadgeCheck 
+  Clock, Calendar, MessageCircle, BadgeCheck, Luggage, ShowerHead, Info
 } from 'lucide-react';
-import { FLEET_DATA, ADDON_ITEMS, WHATSAPP_NUMBER, PROMO_CODE, DISCOUNT_RATE } from '../constants';
+import { FLEET_DATA, ADDON_ITEMS, WHATSAPP_NUMBER, PROMO_CODE, DISCOUNT_RATE, GOJEK_RATE_NOTE } from '../constants';
 import { useLanguage } from '../context/LanguageContext';
 
 interface CalculatorProps {
@@ -59,6 +59,10 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
   const [rentalType, setRentalType] = useState<'24h' | 'sameday'>('24h');
   const [days, setDays] = useState(3);
 
+  // Addons Custom Counters
+  const [luggageCount, setLuggageCount] = useState(1);
+  const [showerCount, setShowerCount] = useState(1);
+
   const now = new Date();
   const pad = (n: number) => n.toString().padStart(2, '0');
   const defaultPickup = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T09:00`;
@@ -70,9 +74,10 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
   const [returnDate, setReturnDate] = useState(defaultReturn);
 
   const [selectedAddons, setSelectedAddons] = useState<Record<string, boolean>>({
-    antar_hotel: true,
-    helm_anak: false,
-    jas_hujan_extra: false
+    antar_bandara: true,
+    titip_koper: false,
+    mandi_shower: false,
+    helm_anak: false
   });
 
   useEffect(() => {
@@ -97,10 +102,21 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
   const discountAmount = Math.round(subtotalNormal * DISCOUNT_RATE);
   const bikeTotalDiscounted = subtotalNormal - discountAmount;
 
+  // Compute Addons Total with Dynamic Multipliers (Koper & Shower)
   const addonsTotal = ADDON_ITEMS.reduce((acc, item) => {
     if (selectedAddons[item.id]) {
-      const multiplier = (item.id === 'helm_anak' && rentalType === '24h') ? days : 1;
-      return acc + (item.priceDiscounted * multiplier);
+      if (item.id === 'titip_koper') {
+        const dayMultiplier = rentalType === '24h' ? days : 1;
+        return acc + (item.priceDiscounted * luggageCount * dayMultiplier);
+      }
+      if (item.id === 'mandi_shower') {
+        return acc + (item.priceDiscounted * showerCount);
+      }
+      if (item.id === 'helm_anak') {
+        const dayMultiplier = rentalType === '24h' ? days : 1;
+        return acc + (item.priceDiscounted * dayMultiplier);
+      }
+      return acc + item.priceDiscounted;
     }
     return acc;
   }, 0);
@@ -119,26 +135,39 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
   const generateWhatsAppMessage = () => {
     const datePickupFormatted = pickupDate.replace('T', ' ');
     const dateReturnFormatted = returnDate.replace('T', ' ');
-    const typeLabel = rentalType === '24h' ? `${days} Hari (24 Jam Full)` : `Paket Same Day (Maks 8 Jam)`;
+    const typeLabel = rentalType === '24h' ? `${days} Hari (24 Jam Full per hari)` : `Paket Same Day (Maks 8 Jam)`;
     
     const chosenAddonList = ADDON_ITEMS
       .filter(item => selectedAddons[item.id])
-      .map(item => `- ${isEn ? item.titleEn : item.titleId} (${item.priceDiscounted === 0 ? 'GRATIS' : formatRupiah(item.priceDiscounted)})`)
+      .map(item => {
+        let detailsStr = '';
+        if (item.id === 'titip_koper') {
+          const totalKoper = item.priceDiscounted * luggageCount * (rentalType === '24h' ? days : 1);
+          detailsStr = ` (${luggageCount} Koper x ${rentalType === '24h' ? days : 1} hari = ${formatRupiah(totalKoper)})`;
+        } else if (item.id === 'mandi_shower') {
+          const totalShower = item.priceDiscounted * showerCount;
+          detailsStr = ` (${showerCount} Orang = ${formatRupiah(totalShower)})`;
+        } else {
+          detailsStr = ` (${item.priceDiscounted === 0 ? 'GRATIS' : formatRupiah(item.priceDiscounted)})`;
+        }
+        return `- ${isEn ? item.titleEn : item.titleId}${detailsStr}`;
+      })
       .join('\n');
 
     const msg = `Halo ASA Rental Motor Kuta Bali! 🛵\n\nSaya ingin memesan sewa motor dengan *PROMO FLASH SALE 10% (Kode: ${PROMO_CODE})*:\n\n` +
-      `📋 *Rincian Booking Kuta:*\n` +
+      `📋 *Rincian Booking Kuta & Bandara:*\n` +
       `• Unit: *${currentBike.name} (${currentBike.cc})*\n` +
       `• Paket: *${typeLabel}*\n` +
       `• Waktu Ambil: *${datePickupFormatted}*\n` +
       `• Waktu Kembali: *${dateReturnFormatted}*\n` +
-      (chosenAddonList ? `• Layanan Tambahan:\n${chosenAddonList}\n` : '') +
+      (chosenAddonList ? `• Layanan / Add-ons Dipilih:\n${chosenAddonList}\n` : '') +
       `\n💰 *Perhitungan Harga Promo:*\n` +
-      `• Harga Normal: ${formatRupiah(subtotalNormal)}\n` +
+      `• Harga Normal Motor: ${formatRupiah(subtotalNormal)}\n` +
       `• Diskon Flash 10%: -${formatRupiah(discountAmount)}\n` +
-      (addonsTotal > 0 ? `• Total Add-on: +${formatRupiah(addonsTotal)}\n` : '') +
+      (addonsTotal > 0 ? `• Total Add-ons: +${formatRupiah(addonsTotal)}\n` : '') +
       `👉 *TOTAL BAYAR DI TEMPAT (COD): ${formatRupiah(finalTotalCOD)}*\n\n` +
-      `Mohon konfirmasi ketersediaan unit untuk pengantaran ke hotel / area Kuta. Terima kasih! 🙏`;
+      `ℹ️ *Catatan Pengiriman:* Pengantaran gratis di Bandara Ngurah Rai & sekitarnya. (Luar area mengikuti tarif Gojek).\n\n` +
+      `Mohon konfirmasi ketersediaan unit. Terima kasih! 🙏`;
 
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
   };
@@ -165,6 +194,17 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
           </h2>
           <p className="text-xs text-slate-600 dark:text-slate-400 max-w-sm mx-auto">
             {t('calc.subtitle')}
+          </p>
+        </div>
+
+        {/* Info Banner: 1 Hari Sewa = 24 Jam Full & Gratis Antar Bandara */}
+        <div className="bg-gradient-to-r from-blue-600 to-sky-600 text-white rounded-2xl p-3 shadow-sm space-y-1 text-xs">
+          <div className="flex items-center gap-1.5 font-bold">
+            <BadgeCheck size={16} className="text-yellow-300 shrink-0" />
+            <span>Aturan Sewa: 1 Hari Sewa = Full 24 Jam!</span>
+          </div>
+          <p className="text-[11px] text-blue-100 leading-relaxed">
+            Terhitung 24 jam penuh dari waktu jam pengambilan motor. Antar-jemput gratis di area Bandara Ngurah Rai & sekitarnya.
           </p>
         </div>
 
@@ -274,7 +314,7 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
                   {rentalType === '24h' && <BadgeCheck size={14} className="text-blue-500" />}
                 </div>
                 <span className="text-[10px] text-slate-500 dark:text-slate-400 block">
-                  {t('calc.type_24h_sub')}
+                  1 Hari = Full 24 Jam
                 </span>
                 <span className="inline-block mt-1.5 bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-[9px] font-bold px-1.5 py-0.5 rounded">
                   Paling Populer ⭐
@@ -309,8 +349,8 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
                   <p className="text-xs font-bold text-slate-800 dark:text-slate-200">
                     {t('calc.days_label')}
                   </p>
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400">
-                    1 Hari = 24 Jam Full terhitung dari jam serah terima
+                  <p className="text-[10px] text-blue-600 dark:text-blue-400 font-semibold">
+                    1 Hari sewa = 24 Jam Full terhitung dari jam serah terima
                   </p>
                 </div>
                 
@@ -371,15 +411,15 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
             </div>
           </div>
 
-          {/* Step 4: Optional Add-on Upsells Kuta */}
+          {/* Step 4: Optional Add-ons (Titip Koper 70k, Shower Facility, Antar Bandara) */}
           <div className="space-y-2.5 pt-1 border-t border-slate-100 dark:border-slate-800">
             <div className="flex items-center justify-between">
               <label className="text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                 <span className="w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px]">4</span>
-                {t('calc.step4')}
+                Layanan & Add-on Tambahan (Titip Koper & Shower)
               </label>
               <span className="text-[10px] text-blue-700 dark:text-blue-300 font-bold bg-blue-100 dark:bg-blue-950/60 px-2 py-0.5 rounded">
-                Layanan Kuta
+                PT ASA Facility
               </span>
             </div>
 
@@ -389,58 +429,139 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
                 return (
                   <div
                     key={item.id}
-                    onClick={() => toggleAddon(item.id)}
-                    className={`p-3 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${
+                    className={`p-3 rounded-2xl border transition-all space-y-2 ${
                       isChecked
                         ? 'border-blue-500 bg-blue-50/50 dark:bg-blue-950/20 shadow-xs'
                         : 'border-slate-200 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/40 hover:border-slate-300'
                     }`}
                   >
-                    <div className="flex items-start gap-2.5">
-                      <div className={`w-5 h-5 rounded-lg border flex items-center justify-center mt-0.5 shrink-0 transition-colors ${
-                        isChecked
-                          ? 'bg-blue-600 border-blue-600 text-white'
-                          : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900'
-                      }`}>
-                        {isChecked && <Check size={12} />}
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-1.5">
-                          <p className="text-xs font-bold text-slate-900 dark:text-white">
-                            {isEn ? item.titleEn : item.titleId}
-                          </p>
-                          {item.isPopular && (
-                            <span className="bg-emerald-500 text-white text-[8px] font-black px-1.5 py-0.2 rounded-full">
-                              FREE DELIVERY
-                            </span>
-                          )}
+                    <div 
+                      onClick={() => toggleAddon(item.id)}
+                      className="flex items-start justify-between gap-3 cursor-pointer"
+                    >
+                      <div className="flex items-start gap-2.5">
+                        <div className={`w-5 h-5 rounded-lg border flex items-center justify-center mt-0.5 shrink-0 transition-colors ${
+                          isChecked
+                            ? 'bg-blue-600 border-blue-600 text-white'
+                            : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900'
+                        }`}>
+                          {isChecked && <Check size={12} />}
                         </div>
-                        <p className="text-[10px] text-slate-500 dark:text-slate-400">
-                          {isEn ? item.noteEn : item.noteId}
-                        </p>
+                        <div>
+                          <div className="flex items-center gap-1.5">
+                            <p className="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1">
+                              {item.id === 'titip_koper' && <Luggage size={14} className="text-blue-600" />}
+                              {item.id === 'mandi_shower' && <ShowerHead size={14} className="text-sky-500" />}
+                              {isEn ? item.titleEn : item.titleId}
+                            </p>
+                            {item.isPopular && (
+                              <span className="bg-emerald-500 text-white text-[8px] font-black px-1.5 py-0.2 rounded-full">
+                                POPULER
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">
+                            {isEn ? item.noteEn : item.noteId}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="text-right shrink-0">
+                        {item.priceDiscounted === 0 ? (
+                          <span className="text-xs font-black text-emerald-600 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-950/60 px-2 py-0.5 rounded">
+                            GRATIS
+                          </span>
+                        ) : (
+                          <>
+                            <span className="text-[10px] text-slate-400 line-through block">
+                              {formatRupiah(item.priceOriginal)}
+                            </span>
+                            <span className="text-xs font-black text-blue-600 dark:text-blue-400">
+                              {formatRupiah(item.priceDiscounted)}
+                              <span className="text-[9px] font-normal text-slate-400">{item.unit}</span>
+                            </span>
+                          </>
+                        )}
                       </div>
                     </div>
 
-                    <div className="text-right shrink-0">
-                      {item.priceDiscounted === 0 ? (
-                        <span className="text-xs font-black text-emerald-600 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-950/60 px-2 py-0.5 rounded">
-                          GRATIS
+                    {/* Interactive Stepper for Titip Koper */}
+                    {isChecked && item.id === 'titip_koper' && (
+                      <div className="pt-2 border-t border-blue-200/60 dark:border-blue-900/60 flex items-center justify-between text-xs bg-white/70 dark:bg-slate-900/70 p-2 rounded-xl">
+                        <span className="font-bold text-slate-800 dark:text-slate-200">
+                          Jumlah Koper:
                         </span>
-                      ) : (
-                        <>
-                          <span className="text-[10px] text-slate-400 line-through block">
-                            {formatRupiah(item.priceOriginal)}
+                        <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-300 dark:border-slate-700">
+                            <button
+                              type="button"
+                              onClick={(e) => { e.stopPropagation(); setLuggageCount(Math.max(1, luggageCount - 1)); }}
+                              className="w-6 h-6 rounded bg-white dark:bg-slate-700 font-bold text-slate-700 dark:text-slate-200 text-xs flex items-center justify-center hover:bg-slate-200"
+                            >
+                              -
+                            </button>
+                            <span className="w-6 text-center font-black text-xs text-blue-600 dark:text-blue-400">
+                              {luggageCount}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={(e) => { e.stopPropagation(); setLuggageCount(luggageCount + 1); }}
+                              className="w-6 h-6 rounded bg-blue-600 text-white font-bold text-xs flex items-center justify-center hover:bg-blue-700"
+                            >
+                              +
+                            </button>
+                          </div>
+                          <span className="text-[10px] font-extrabold text-blue-600 dark:text-blue-400">
+                            = {formatRupiah(70000 * luggageCount * (rentalType === '24h' ? days : 1))}
                           </span>
-                          <span className="text-xs font-black text-blue-600 dark:text-blue-400">
-                            {formatRupiah(item.priceDiscounted)}
-                            <span className="text-[9px] font-normal text-slate-400">{item.unit}</span>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Interactive Stepper for Mandi Shower */}
+                    {isChecked && item.id === 'mandi_shower' && (
+                      <div className="pt-2 border-t border-blue-200/60 dark:border-blue-900/60 flex items-center justify-between text-xs bg-white/70 dark:bg-slate-900/70 p-2 rounded-xl">
+                        <span className="font-bold text-slate-800 dark:text-slate-200">
+                          Jumlah Orang:
+                        </span>
+                        <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-300 dark:border-slate-700">
+                            <button
+                              type="button"
+                              onClick={(e) => { e.stopPropagation(); setShowerCount(Math.max(1, showerCount - 1)); }}
+                              className="w-6 h-6 rounded bg-white dark:bg-slate-700 font-bold text-slate-700 dark:text-slate-200 text-xs flex items-center justify-center hover:bg-slate-200"
+                            >
+                              -
+                            </button>
+                            <span className="w-6 text-center font-black text-xs text-sky-600 dark:text-sky-400">
+                              {showerCount}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={(e) => { e.stopPropagation(); setShowerCount(showerCount + 1); }}
+                              className="w-6 h-6 rounded bg-blue-600 text-white font-bold text-xs flex items-center justify-center hover:bg-blue-700"
+                            >
+                              +
+                            </button>
+                          </div>
+                          <span className="text-[10px] font-extrabold text-sky-600 dark:text-sky-400">
+                            = {formatRupiah(50000 * showerCount)}
                           </span>
-                        </>
-                      )}
-                    </div>
+                        </div>
+                      </div>
+                    )}
+
                   </div>
                 );
               })}
+            </div>
+
+            {/* Gojek Shipping Rate Policy Notice */}
+            <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 p-2.5 rounded-xl flex items-start gap-2 text-[11px] text-amber-900 dark:text-amber-200">
+              <Info size={15} className="text-amber-600 shrink-0 mt-0.5" />
+              <p className="leading-tight font-medium">
+                {GOJEK_RATE_NOTE}
+              </p>
             </div>
           </div>
 
@@ -468,7 +589,7 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
               <div className="flex justify-between text-slate-300">
                 <span>{t('calc.duration_label')}</span>
                 <span className="font-bold text-white">
-                  {rentalType === '24h' ? `${days} Hari (24 Jam Full)` : 'Same Day (Max 8 Jam)'}
+                  {rentalType === '24h' ? `${days} Hari (24 Jam Full per hari)` : 'Same Day (Max 8 Jam)'}
                 </span>
               </div>
               <div className="flex justify-between text-slate-400">
@@ -483,7 +604,7 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
 
               {addonsTotal > 0 && (
                 <div className="flex justify-between text-yellow-300">
-                  <span>{t('calc.addons_total')}</span>
+                  <span>Total Layanan / Add-ons:</span>
                   <span>+{formatRupiah(addonsTotal)}</span>
                 </div>
               )}
@@ -512,7 +633,7 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
               className="w-full btn-shimmer bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-700 hover:to-sky-700 text-white font-heading font-black text-base py-3.5 px-4 rounded-xl shadow-glow-blue transform active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer mt-2"
             >
               <MessageCircle size={20} fill="currentColor" />
-              <span>{t('calc.btn_book_wa')}</span>
+              <span>AMBIL DISKON 10% & PESAN VIA WA</span>
             </button>
 
             <p className="text-[10px] text-slate-400 text-center leading-tight">

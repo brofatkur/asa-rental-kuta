@@ -38,30 +38,30 @@ const KutaHighlightBanner: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-1">
           <div className="flex items-center gap-2 bg-black/20 backdrop-blur-sm p-2 rounded-xl border border-white/15">
             <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
-            <span className="font-semibold text-white">{t('kuta.f1')}</span>
+            <span className="font-semibold text-white">Gratis Antar Bandara & Sekitarnya</span>
           </div>
           <div className="flex items-center gap-2 bg-black/20 backdrop-blur-sm p-2 rounded-xl border border-white/15">
             <Clock size={16} className="text-yellow-300 shrink-0" />
-            <span className="font-semibold text-white">{t('kuta.f2')}</span>
+            <span className="font-semibold text-white">1 Hari Sewa = 24 Jam Full</span>
           </div>
           <div className="flex items-center gap-2 bg-black/20 backdrop-blur-sm p-2 rounded-xl border border-white/15">
             <Navigation size={16} className="text-cyan-300 shrink-0" />
-            <span className="font-semibold text-white">{t('kuta.f3')}</span>
+            <span className="font-semibold text-white">100m dari Pintu Keluar Bandara</span>
           </div>
           <div className="flex items-center gap-2 bg-black/20 backdrop-blur-sm p-2 rounded-xl border border-white/15">
             <ShieldCheck size={16} className="text-emerald-400 shrink-0" />
-            <span className="font-semibold text-white">{t('kuta.f4')}</span>
+            <span className="font-semibold text-white">PT ASA Resmi & English CS</span>
           </div>
         </div>
 
         {/* Fast Action Button */}
         <a
-          href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Halo ASA Rental Kuta, saya mau sewa motor untuk antar ke hotel di area Kuta/Legian/Seminyak (Diskon 10% Kode: ${PROMO_CODE}).`)}`}
+          href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Halo ASA Rental Motor Kuta (PT ASA), saya mau sewa motor gratis antar Bandara Ngurah Rai (Diskon 10% Kode: ${PROMO_CODE}).`)}`}
           target="_blank"
           rel="noopener noreferrer"
           className="w-full bg-white text-blue-800 hover:bg-yellow-300 hover:text-blue-950 font-heading font-black text-xs sm:text-sm py-3 px-4 rounded-xl shadow-md flex items-center justify-center gap-2 transition-all active:scale-95 cursor-pointer"
         >
-          <span>Pesan Sewa Motor Kuta Gratis Antar Hotel</span>
+          <span>Pesan via WA Resmi PT ASA (0851-7300-3683)</span>
           <ArrowRight size={14} />
         </a>
 

@@ -137,19 +137,19 @@ const HeroSection: React.FC<HeroSectionProps> = ({ onSelectBike }) => {
           <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-700 dark:text-slate-300">
             <div className="flex items-center gap-1.5 p-1.5 rounded-lg bg-blue-50/50 dark:bg-blue-950/20 font-medium">
               <CheckCircle2 size={13} className="text-blue-500 shrink-0" />
-              <span className="truncate">{t('hero.benefit_delivery')}</span>
+              <span className="truncate">Gratis Antar Bandara & Sekitarnya</span>
             </div>
             <div className="flex items-center gap-1.5 p-1.5 rounded-lg bg-blue-50/50 dark:bg-blue-950/20 font-medium">
-              <CheckCircle2 size={13} className="text-blue-500 shrink-0" />
-              <span className="truncate">{t('hero.benefit_helmets')}</span>
+              <Clock size={13} className="text-sky-500 shrink-0" />
+              <span className="truncate">1 Hari Sewa = 24 Jam Full</span>
             </div>
             <div className="flex items-center gap-1.5 p-1.5 rounded-lg bg-blue-50/50 dark:bg-blue-950/20 font-medium">
-              <Fuel size={13} className="text-amber-500 shrink-0" />
-              <span className="truncate">{t('hero.benefit_fuel')}</span>
+              <MapPin size={13} className="text-amber-500 shrink-0" />
+              <span className="truncate">100m dr Pintu Keluar Bandara</span>
             </div>
             <div className="flex items-center gap-1.5 p-1.5 rounded-lg bg-blue-50/50 dark:bg-blue-950/20 font-medium">
               <ShieldCheck size={13} className="text-emerald-500 shrink-0" />
-              <span className="truncate">{t('hero.benefit_nocc')}</span>
+              <span className="truncate">PT ASA Resmi & CS English Speaking</span>
             </div>
           </div>
         </div>
