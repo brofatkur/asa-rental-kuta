@@ -20,13 +20,15 @@ Landing page resmi berkonversi tinggi untuk **ASA Rental Motor Kuta** di area Ku
 
 - **Perusahaan Legal**: PT ASA (Rental Resmi)
 - **WhatsApp Resmi**: [0851-7300-3683](https://wa.me/6285173003683)
+- **Promo Diskon Sewa Motor**: **Total Diskon 17%** (10% Flash Sale + 7% Klaim WA - Kode: `ASAKUTA17`)
 - **Jam Operasional**: Buka Setiap Hari (08.00 – 21.00 WITA)
 - **Alamat**: Jl. Dewi Sartika no 2 Kuta, Bali (100 meter dari pintu keluar Bandara Ngurah Rai)
 - **Pengantaran Gratis**: Area Bandara Ngurah Rai & sekitarnya (Luar area mengikuti tarif Gojek)
 - **Ketentuan Sewa**: 1 Hari Sewa = Full 24 Jam
-- **Add-on Fasilitas**:
-  - Penitipan Koper Safe Storage: Rp 70.000 / koper / hari (Kalkulasi otomatis)
-  - Fresh Up Shower Facility: Rp 50.000 / orang (Lengkap Handuk, Sabun, Pasta Gigi, Penutup Kepala)
+- **Add-on Fasilitas Diskon**:
+  - **Penitipan Koper Safe Storage**: Rp 56.000 / koper / hari (Normal Rp 70.000 - **Diskon 20% Flash Sale**). Input terpisah jumlah koper & jumlah hari koper terhitung otomatis!
+  - **Fresh Up Shower Facility**: Rp 54.000 / orang (Normal Rp 60.000 - **Diskon 10%**). Lengkap Handuk Bersih, Sabun, Pasta Gigi, & Penutup Kepala (Shower Cap).
+  - **Tourist SIM Card Telkomsel 21GB**: Rp 200.000 / pcs (Normal Rp 300.000). Sinyal 5G/4G cepat Bali langsung aktif.
 - **Layanan CS**: Ramah & Staf Lancar Berbahasa Inggris (English Speaking Staff)
 
 ## 🛠️ Menjalankan di Komputer Lokal

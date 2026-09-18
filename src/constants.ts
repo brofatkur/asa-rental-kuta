@@ -2,7 +2,7 @@ import { Scooter, Review, AddonItem, LiveBookingEvent } from './types';
 
 export const BRAND_NAME = "ASA Rental Motor Kuta";
 export const BRAND_SHORT = "ASA Rental Kuta";
-export const BRAND_TAGLINE = "Sewa Motor Kuta, Legian, Seminyak & Bandara Bali (Diskon 10% PROMO)";
+export const BRAND_TAGLINE = "Sewa Motor Kuta & Bandara Bali (Diskon 17% PROMO - 10% Flash Sale + 7% Klaim WA)";
 
 export const WHATSAPP_NUMBER = "6285173003683";
 export const WHATSAPP_PHONE_DISPLAY = "0851-7300-3683";
@@ -14,8 +14,8 @@ export const ADDRESS_TEXT = "Jl. Dewi Sartika no 2 Kuta, Bali (100 meter dari pi
 export const LOCATION_DISTANCE_INFO = "100 meter dari pintu keluar Bandara Ngurah Rai Bali";
 export const GOJEK_RATE_NOTE = "Harga pengiriman di luar area Bandara dan sekitarnya akan dikonfirmasi admin (harga mengikuti tarif Gojek).";
 
-export const PROMO_CODE = "ASAKUTA10";
-export const DISCOUNT_RATE = 0.10; // 10% Discount
+export const PROMO_CODE = "ASAKUTA17";
+export const DISCOUNT_RATE = 0.17; // 17% Discount (10% Flash Sale + 7% WA Claim)
 
 // 13 Fleet Data from repository with exact original pricing & calculated 10% discount
 export const FLEET_DATA: Scooter[] = [
@@ -181,7 +181,7 @@ export const FLEET_DATA: Scooter[] = [
   },
 ];
 
-// Add-on Upsells Kuta & Bandara (Layanan Antar, Titip Koper, Shower & Perlengkapan)
+// Add-on Upsells Kuta & Bandara (Layanan Antar, Titip Koper, Shower, SIM Card & Perlengkapan)
 export const ADDON_ITEMS: AddonItem[] = [
   { 
     id: 'antar_bandara', 
@@ -197,26 +197,37 @@ export const ADDON_ITEMS: AddonItem[] = [
   },
   { 
     id: 'titip_koper', 
-    titleId: 'Penitipan Koper Safe Storage',
-    titleEn: 'Luggage Storage Facility',
-    priceOriginal: 100000, 
-    priceDiscounted: 70000, 
-    discountPercent: 30, 
+    titleId: 'Penitipan Koper Safe Storage (Diskon 20% Flash Sale)',
+    titleEn: 'Luggage Storage Facility (20% OFF Flash Sale)',
+    priceOriginal: 70000, 
+    priceDiscounted: 56000, 
+    discountPercent: 20, 
     unit: '/koper/hari', 
-    noteId: 'Penitipan koper aman 24 jam hanya 100m dari pintu keluar Bandara Ngurah Rai',
-    noteEn: 'Safe 24/7 luggage storage located 100m from Ngurah Rai Airport exit gate',
+    noteId: 'Rp 56.000/koper/hari (Normal Rp 70.000). Bebas atur jumlah hari & koper terpisah dari durasi sewa motor!',
+    noteEn: 'Rp 56.000/bag/day (Normal Rp 70.000). Customize luggage days separately from bike rental!',
     isPopular: true
   },
   { 
     id: 'mandi_shower', 
-    titleId: 'Fasilitas Mandi & Fresh Up Shower',
-    titleEn: 'Fresh Up Shower & Rest Facility',
-    priceOriginal: 75000, 
-    priceDiscounted: 50000, 
-    discountPercent: 33, 
+    titleId: 'Fasilitas Mandi & Fresh Up Shower (Diskon 10%)',
+    titleEn: 'Fresh Up Shower & Rest Facility (10% OFF)',
+    priceOriginal: 60000, 
+    priceDiscounted: 54000, 
+    discountPercent: 10, 
     unit: '/orang', 
-    noteId: 'Fasilitas mandi segar: termasuk Handuk Bersih, Sabun, Pasta Gigi & Penutup Kepala (Shower Cap)',
-    noteEn: 'Fresh shower: includes Clean Towel, Soap, Toothpaste & Shower Cap'
+    noteId: 'Rp 54.000/orang (Normal Rp 60.000). Termasuk Handuk Bersih, Sabun, Pasta Gigi & Penutup Kepala (Shower Cap)',
+    noteEn: 'Rp 54.000/person (Normal Rp 60.000). Includes Clean Towel, Soap, Toothpaste & Shower Cap'
+  },
+  { 
+    id: 'simcard_telkomsel', 
+    titleId: 'Tourist SIM Card Telkomsel 21GB Fast 5G/4G',
+    titleEn: 'Telkomsel Tourist SIM Card 21GB Fast 5G/4G',
+    priceOriginal: 300000, 
+    priceDiscounted: 200000, 
+    discountPercent: 33, 
+    unit: '/pcs', 
+    noteId: 'Rp 200.000/pcs (Normal Rp 300.000). Langsung aktif siap pakai dengan sinyal 5G/4G cepat di Bali',
+    noteEn: 'Rp 200.000/pcs (Normal Rp 300.000). Ready to use with fast 5G/4G network across Bali'
   },
   { 
     id: 'helm_anak', 
