@@ -13,7 +13,7 @@ const KutaServices: React.FC = () => {
         <div className="text-center space-y-1.5 max-w-md mx-auto">
           <div className="inline-flex items-center gap-1.5 bg-blue-500/10 text-blue-700 dark:text-blue-300 px-3 py-1 rounded-full text-xs font-extrabold border border-blue-500/20">
             <Navigation size={13} className="text-blue-500" />
-            <span>Fasilitas & Layanan Unggulan Kuta</span>
+            <span>{t('services.badge')}</span>
           </div>
           <h2 className="font-heading font-black text-2xl sm:text-3xl text-slate-900 dark:text-white tracking-tight">
             {t('services.title')}
@@ -31,10 +31,10 @@ const KutaServices: React.FC = () => {
               <Plane size={20} />
             </div>
             <h3 className="font-heading font-bold text-sm text-slate-900 dark:text-white">
-              Gratis Antar Bandara & Sekitarnya
+              {t('services.airport_card_title')}
             </h3>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Gratis pengantaran & pengambilan di Bandara Ngurah Rai Bali dan lokasi sekitarnya. (Luar area mengikuti tarif Gojek).
+              {t('services.airport_card_desc')}
             </p>
           </div>
 
@@ -44,10 +44,10 @@ const KutaServices: React.FC = () => {
               <MapPin size={20} />
             </div>
             <h3 className="font-heading font-bold text-sm text-slate-900 dark:text-white flex items-center gap-1">
-              <span>Titip Koper (70k/koper/hari)</span>
+              <span>{t('services.luggage_title')}</span>
             </h3>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Penitipan koper aman hanya <strong>100 meter dari pintu keluar Bandara Ngurah Rai Bali</strong>.
+              {t('services.luggage_desc')}
             </p>
           </div>
 
@@ -57,10 +57,10 @@ const KutaServices: React.FC = () => {
               <ShieldCheck size={20} />
             </div>
             <h3 className="font-heading font-bold text-sm text-slate-900 dark:text-white">
-              Fasilitas Mandi & Fresh Up Shower
+              {t('services.shower_title')}
             </h3>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Mandi segar lengkap: termasuk handuk bersih, sabun, pasta gigi, & penutup kepala (shower cap).
+              {t('services.shower_desc')}
             </p>
           </div>
 
@@ -70,10 +70,10 @@ const KutaServices: React.FC = () => {
               <CheckCircle2 size={20} />
             </div>
             <h3 className="font-heading font-bold text-sm text-slate-900 dark:text-white">
-              PT ASA Resmi & English Speaking CS
+              {t('services.legal_title')}
             </h3>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Rental motor resmi berbadan hukum PT ASA. Customer service ramah & lancar berbahasa Inggris.
+              {t('services.legal_desc')}
             </p>
           </div>
 
@@ -83,10 +83,10 @@ const KutaServices: React.FC = () => {
               <ShieldCheck size={20} />
             </div>
             <h3 className="font-heading font-bold text-sm text-slate-900 dark:text-white">
-              2 Helm SNI Bersih + Jas Hujan
+              {t('services.helmets_card_title')}
             </h3>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Dua helm SNI dalam kondisi higienis dan wangi untuk kenyamanan berkendara berdua.
+              {t('services.helmets_card_desc')}
             </p>
           </div>
 
@@ -96,10 +96,10 @@ const KutaServices: React.FC = () => {
               <Smartphone size={20} />
             </div>
             <h3 className="font-heading font-bold text-sm text-slate-900 dark:text-white">
-              Phone Holder Kokoh (Google Maps)
+              {t('services.holder_card_title')}
             </h3>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Setiap motor dilengkapi holder HP kuat untuk kemudahan navigasi GPS Google Maps.
+              {t('services.holder_card_desc')}
             </p>
           </div>
         </div>

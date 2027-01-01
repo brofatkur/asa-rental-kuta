@@ -5,6 +5,7 @@ import { useLanguage } from '../context/LanguageContext';
 
 const BottomNav: React.FC = () => {
   const { t } = useLanguage();
+  const waText = t('wa.bottom', { code: PROMO_CODE });
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
@@ -59,7 +60,7 @@ const BottomNav: React.FC = () => {
 
         {/* Tab 5: Direct WhatsApp CTA */}
         <a
-          href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Halo ASA Rental Kuta, saya mau sewa motor area Kuta/Legian/Seminyak dengan diskon promo 10% (Kode: ${PROMO_CODE}).`)}`}
+          href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}`}
           target="_blank"
           rel="noopener noreferrer"
           className="flex flex-col items-center justify-center bg-gradient-to-r from-blue-600 to-sky-600 text-white rounded-2xl py-1.5 px-1 shadow-md hover:from-blue-700 hover:to-sky-700 active:scale-95 transition-all relative overflow-hidden group mr-1"

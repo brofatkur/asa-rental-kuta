@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { ChevronDown, HelpCircle } from 'lucide-react';
 import { FAQ_DATA } from '../constants';
 import { useLanguage } from '../context/LanguageContext';
+import { loc } from '../i18n/localized';
 
 const FaqSection: React.FC = () => {
   const { t, language } = useLanguage();
-  const isEn = language === 'en';
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggle = (index: number) => {
@@ -20,7 +20,7 @@ const FaqSection: React.FC = () => {
         <div className="text-center space-y-1.5">
           <div className="inline-flex items-center gap-1.5 bg-blue-500/10 text-blue-700 dark:text-blue-300 px-3 py-1 rounded-full text-xs font-extrabold border border-blue-500/20">
             <HelpCircle size={13} className="text-blue-500" />
-            <span>FAQ & Panduan Sewa Motor Kuta</span>
+            <span>{t('faq.badge')}</span>
           </div>
           <h2 className="font-heading font-black text-2xl sm:text-3xl text-slate-900 dark:text-white tracking-tight">
             {t('faq.title')}
@@ -41,9 +41,9 @@ const FaqSection: React.FC = () => {
               >
                 <button
                   onClick={() => toggle(idx)}
-                  className="w-full p-4 text-left flex items-center justify-between gap-3 font-heading font-bold text-xs sm:text-sm text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                  className="w-full p-4 text-start flex items-center justify-between gap-3 font-heading font-bold text-xs sm:text-sm text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                 >
-                  <span>{isEn ? faq.qEn : faq.qId}</span>
+                  <span>{loc(language, faq.q)}</span>
                   <ChevronDown
                     size={16}
                     className={`text-slate-400 transition-transform duration-300 shrink-0 ${
@@ -54,7 +54,7 @@ const FaqSection: React.FC = () => {
 
                 {isOpen && (
                   <div className="px-4 pb-4 text-xs text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-200/60 dark:border-slate-700/60 pt-3 animate-fade-in">
-                    {isEn ? faq.aEn : faq.aId}
+                    {loc(language, faq.a)}
                   </div>
                 )}
               </div>

@@ -3,6 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <script>
+      (function () {
+        try {
+          var saved = null;
+          try { saved = localStorage.getItem('asa_kuta_lang'); } catch (e) {}
+          var lang = null;
+          if (saved === 'id' || saved === 'en' || saved === 'cn' || saved === 'ar') {
+            lang = saved;
+          } else {
+            var list = [];
+            if (typeof navigator !== 'undefined') {
+              if (navigator.languages && navigator.languages.length) {
+                for (var i = 0; i < navigator.languages.length; i++) list.push(navigator.languages[i]);
+              }
+              if (navigator.language) list.push(navigator.language);
+            }
+            var raw = (list[0] || '').toString().toLowerCase().replace('_', '-');
+            var primary = raw.split('-')[0];
+            if (!primary) lang = 'en';
+            else if (primary === 'ar') lang = 'ar';
+            else if (primary === 'zh') lang = 'cn';
+            else if (primary === 'id' || primary === 'in') lang = 'id';
+            else lang = 'en';
+          }
+          var htmlLang = lang === 'cn' ? 'zh' : lang;
+          document.documentElement.lang = htmlLang;
+          document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+          document.documentElement.setAttribute('data-asa-lang', lang);
+        } catch (e) {}
+      })();
+    </script>
     <title>ASA Rental Motor Kuta - Sewa Motor Kuta, Legian & Seminyak (Diskon 10% PROMO)</title>
     <meta name="description" content="ASA Rental Motor Kuta - Layanan sewa motor resmi Kuta, Legian, Seminyak & Bandara Ngurah Rai Bali. Gratis antar jemput hotel, 2 helm bersih, jas hujan & bensin full tank. Klaim Promo Diskon 10% Hari Ini!" />
     <meta name="keywords" content="asa rental motor kuta, sewa motor kuta bali, rental motor legian, sewa motor seminyak, sewa motor bandara bali, sewa beat kuta, rental nmax kuta" />
@@ -11,6 +42,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="ASA Rental Motor Kuta - Sewa Motor Bali Terpercaya (Diskon 10% OFF)" />
     <meta property="og:description" content="Antar jemput hotel Kuta & Bandara Bali gratis! Motor matic prima, 2 helm bersih, jas hujan, bensin full tank. Tanpa kartu kredit (Bayar di Tempat)." />
+    <meta property="og:locale" content="id_ID" />
     
     <meta name="theme-color" content="#2563eb" />
     <meta name="apple-mobile-web-app-capable" content="yes" />

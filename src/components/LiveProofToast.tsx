@@ -2,9 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { BadgeCheck, X } from 'lucide-react';
 import { SOCIAL_PROOF_EVENTS } from '../constants';
 import { useLanguage } from '../context/LanguageContext';
+import { loc } from '../i18n/localized';
 
 const LiveProofToast: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
@@ -64,7 +65,7 @@ const LiveProofToast: React.FC = () => {
               <button
                 onClick={() => setIsDismissed(true)}
                 className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5 transition-colors"
-                aria-label="Close notification"
+                aria-label={t('proof.close')}
               >
                 <X size={12} />
               </button>
@@ -74,15 +75,15 @@ const LiveProofToast: React.FC = () => {
               <span className="font-semibold text-blue-600 dark:text-blue-400">
                 {currentEvent.bike}
               </span>{' '}
-              • {currentEvent.duration}
+              • {loc(language, currentEvent.durationI18n)}
             </p>
 
             <div className="flex items-center justify-between mt-1 text-[9px] text-slate-400 dark:text-slate-500">
               <span className="flex items-center gap-1 text-blue-600 dark:text-blue-400 font-semibold truncate">
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-ping shrink-0"></span>
-                <span className="truncate">{currentEvent.serviceType}</span>
+                <span className="truncate">{loc(language, currentEvent.serviceTypeI18n)}</span>
               </span>
-              <span className="shrink-0">{currentEvent.timeAgo}</span>
+              <span className="shrink-0">{loc(language, currentEvent.timeAgoI18n)}</span>
             </div>
           </div>
         </div>

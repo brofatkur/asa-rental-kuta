@@ -2,9 +2,10 @@ import React from 'react';
 import { Star, BadgeCheck, CheckCircle2, ExternalLink } from 'lucide-react';
 import { REVIEWS_DATA, MAPS_LINK } from '../constants';
 import { useLanguage } from '../context/LanguageContext';
+import { loc } from '../i18n/localized';
 
 const GoogleReviews: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   return (
     <section id="reviews" className="py-10 px-3.5 bg-white dark:bg-slate-900 border-t border-blue-100 dark:border-blue-950/80 transition-colors duration-300">
@@ -14,7 +15,7 @@ const GoogleReviews: React.FC = () => {
         <div className="text-center space-y-1.5 max-w-md mx-auto">
           <div className="inline-flex items-center gap-1.5 bg-blue-500/10 text-blue-700 dark:text-blue-300 px-3 py-1 rounded-full text-xs font-extrabold border border-blue-500/20">
             <Star size={13} className="text-amber-400 fill-amber-400" />
-            <span>Google Reviews & Ulasan Pelanggan</span>
+            <span>{t('reviews.badge')}</span>
           </div>
           <h2 className="font-heading font-black text-2xl sm:text-3xl text-slate-900 dark:text-white tracking-tight">
             {t('reviews.title')}
@@ -48,7 +49,7 @@ const GoogleReviews: React.FC = () => {
                   </div>
                 </div>
                 <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                  Berdasarkan <span className="font-bold text-slate-800 dark:text-slate-200">850+ Ulasan Google Maps</span>
+                  {t('reviews.based_on')} <span className="font-bold text-slate-800 dark:text-slate-200">{t('reviews.review_count')}</span>
                 </p>
               </div>
             </div>
@@ -60,7 +61,7 @@ const GoogleReviews: React.FC = () => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition-all shadow-xs"
             >
-              <span>Lihat di Google Maps</span>
+              <span>{t('reviews.view_maps')}</span>
               <ExternalLink size={13} />
             </a>
           </div>
@@ -122,7 +123,7 @@ const GoogleReviews: React.FC = () => {
                       <BadgeCheck size={13} className="text-blue-500 shrink-0" />
                     </div>
                     <p className="text-[10px] text-slate-500 dark:text-slate-400">
-                      {rev.cityOrCountry} • <span className="italic">{rev.date}</span>
+                      {rev.cityOrCountry} • <span className="italic">{rev.dateI18n ? loc(language, rev.dateI18n) : rev.date}</span>
                     </p>
                   </div>
                 </div>
@@ -149,9 +150,9 @@ const GoogleReviews: React.FC = () => {
               <div className="pt-3 mt-3 border-t border-slate-200 dark:border-slate-700/80 flex items-center justify-between text-[10px] text-blue-700 dark:text-blue-300 font-semibold">
                 <span className="flex items-center gap-1">
                   <CheckCircle2 size={12} className="text-blue-500" />
-                  {rev.locationArea || 'Wisatawan Kuta'}
+                  {rev.locationAreaI18n ? loc(language, rev.locationAreaI18n) : (rev.locationArea || t('reviews.fallback_area'))}
                 </span>
-                <span className="text-[9px] text-slate-400">Google Review</span>
+                <span className="text-[9px] text-slate-400">{t('reviews.google_review')}</span>
               </div>
             </div>
           ))}
