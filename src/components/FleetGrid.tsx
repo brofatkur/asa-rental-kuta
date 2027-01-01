@@ -38,7 +38,7 @@ const FleetGrid: React.FC<FleetGridProps> = ({ onSelectBike }) => {
         <div className="text-center space-y-2 max-w-md mx-auto">
           <div className="inline-flex items-center gap-1.5 bg-blue-500/10 text-blue-700 dark:text-blue-300 px-3 py-1 rounded-full text-xs font-extrabold border border-blue-500/20">
             <Zap size={13} className="text-blue-500 fill-blue-500" />
-            <span>Katalog 13 Unit Motor ASA Kuta</span>
+            <span>{t('fleet.badge')}</span>
           </div>
           <h2 className="font-heading font-black text-2xl sm:text-3xl text-slate-900 dark:text-white tracking-tight">
             {t('fleet.title')}
@@ -92,11 +92,11 @@ const FleetGrid: React.FC<FleetGridProps> = ({ onSelectBike }) => {
 
                   {isLowStock ? (
                     <span className="bg-red-500 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full flex items-center gap-0.5 animate-pulse">
-                      Sisa {bike.stockLeft}
+                      {t('fleet.stock_left', { n: bike.stockLeft })}
                     </span>
                   ) : (
                     <span className="text-[9px] text-blue-600 dark:text-blue-400 font-bold bg-blue-100 dark:bg-blue-950/60 px-1.5 py-0.5 rounded">
-                      Tersedia
+                      {t('fleet.available')}
                     </span>
                   )}
                 </div>
@@ -117,20 +117,20 @@ const FleetGrid: React.FC<FleetGridProps> = ({ onSelectBike }) => {
                     {bike.name}
                   </h3>
                   <p className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">
-                    {bike.cc} • Matic Injection
+                    {bike.cc} • {t('fleet.matic')}
                   </p>
                 </div>
 
                 {/* Features Included */}
                 <div className="flex flex-wrap items-center justify-center gap-1 text-[9px] text-slate-600 dark:text-slate-300 py-1 bg-white/70 dark:bg-slate-900/50 rounded-lg my-1.5">
                   <span className="flex items-center gap-0.5">
-                    <BadgeCheck size={10} className="text-blue-500" /> 2 Helm
+                    <BadgeCheck size={10} className="text-blue-500" /> {t('fleet.helmets')}
                   </span>
                   <span className="flex items-center gap-0.5">
-                    <Smartphone size={10} className="text-sky-500" /> Holder
+                    <Smartphone size={10} className="text-sky-500" /> {t('fleet.holder')}
                   </span>
                   <span className="flex items-center gap-0.5">
-                    <Fuel size={10} className="text-amber-500" /> Full Tank
+                    <Fuel size={10} className="text-amber-500" /> {t('fleet.full_tank')}
                   </span>
                 </div>
 
@@ -148,7 +148,7 @@ const FleetGrid: React.FC<FleetGridProps> = ({ onSelectBike }) => {
                     <span className="font-heading font-black text-sm sm:text-base text-blue-600 dark:text-blue-400">
                       {formatRupiah(discountedPrice)}
                     </span>
-                    <span className="text-[9px] text-slate-400 font-normal">/24 Jam</span>
+                    <span className="text-[9px] text-slate-400 font-normal">{t('fleet.per_24h')}</span>
                   </div>
                 </div>
 
@@ -162,13 +162,13 @@ const FleetGrid: React.FC<FleetGridProps> = ({ onSelectBike }) => {
                     <span>{t('fleet.book_now')}</span>
                   </button>
                   <a
-                    href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Halo ASA Rental Kuta, saya mau sewa motor ${bike.name} (${bike.cc}) dengan diskon promo 10% (Kode: ${PROMO_CODE}).`)}`}
+                    href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t('wa.fleet', { bike: bike.name, cc: bike.cc, code: PROMO_CODE }))}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 font-bold text-[10px] py-1 px-2 rounded-lg transition-all flex items-center justify-center gap-1"
                   >
                     <MessageCircle size={11} className="text-blue-500" />
-                    <span>Chat WhatsApp</span>
+                    <span>{t('fleet.chat_wa')}</span>
                   </a>
                 </div>
               </div>

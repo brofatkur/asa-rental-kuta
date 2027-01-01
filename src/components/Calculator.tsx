@@ -3,8 +3,9 @@ import {
   Calculator as CalcIcon, Check, Sparkles, Zap, 
   Clock, Calendar, MessageCircle, BadgeCheck, Luggage, ShowerHead, Wifi, Info, Tag
 } from 'lucide-react';
-import { FLEET_DATA, ADDON_ITEMS, WHATSAPP_NUMBER, PROMO_CODE, DISCOUNT_RATE, GOJEK_RATE_NOTE } from '../constants';
+import { FLEET_DATA, ADDON_ITEMS, WHATSAPP_NUMBER, PROMO_CODE, DISCOUNT_RATE } from '../constants';
 import { useLanguage } from '../context/LanguageContext';
+import { loc } from '../i18n/localized';
 
 interface CalculatorProps {
   selectedBikeId?: string;
@@ -52,7 +53,6 @@ const formatRupiah = (num: number) => {
 
 const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange }) => {
   const { t, language } = useLanguage();
-  const isEn = language === 'en';
 
   const [category, setCategory] = useState<'All' | 'Standard' | 'Premium'>('All');
   const [activeBikeId, setActiveBikeId] = useState<string>(selectedBikeId || '1');
@@ -141,7 +141,9 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
   const generateWhatsAppMessage = () => {
     const datePickupFormatted = pickupDate.replace('T', ' ');
     const dateReturnFormatted = returnDate.replace('T', ' ');
-    const typeLabel = rentalType === '24h' ? `${days} Hari (24 Jam Full per hari)` : `Paket Same Day (Maks 8 Jam)`;
+    const typeLabel = rentalType === '24h'
+      ? t('wa.calc.type_24h', { n: days })
+      : t('wa.calc.type_sameday');
     
     const chosenAddonList = ADDON_ITEMS
       .filter(item => selectedAddons[item.id])
@@ -149,34 +151,34 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
         let detailsStr = '';
         if (item.id === 'titip_koper') {
           const totalKoper = 56000 * luggageCount * luggageDays;
-          detailsStr = ` (${luggageCount} Koper x ${luggageDays} hari = ${formatRupiah(totalKoper)} - Diskon 20%)`;
+          detailsStr = t('wa.calc.luggage', { count: luggageCount, days: luggageDays, amount: formatRupiah(totalKoper) });
         } else if (item.id === 'mandi_shower') {
           const totalShower = 54000 * showerCount;
-          detailsStr = ` (${showerCount} Orang = ${formatRupiah(totalShower)} - Diskon 10%)`;
+          detailsStr = t('wa.calc.shower', { count: showerCount, amount: formatRupiah(totalShower) });
         } else if (item.id === 'simcard_telkomsel') {
           const totalSim = 200000 * simcardCount;
-          detailsStr = ` (${simcardCount} pcs = ${formatRupiah(totalSim)})`;
+          detailsStr = t('wa.calc.sim', { count: simcardCount, amount: formatRupiah(totalSim) });
         } else {
-          detailsStr = ` (${item.priceDiscounted === 0 ? 'GRATIS' : formatRupiah(item.priceDiscounted)})`;
+          detailsStr = ` (${item.priceDiscounted === 0 ? t('wa.calc.free') : formatRupiah(item.priceDiscounted)})`;
         }
-        return `- ${isEn ? item.titleEn : item.titleId}${detailsStr}`;
+        return `- ${loc(language, item.title)}${detailsStr}`;
       })
       .join('\n');
 
-    const msg = `Halo ASA Rental Motor Kuta Bali (PT ASA)! 🛵\n\nSaya ingin memesan sewa motor dengan *TOTAL DISKON 17% (10% Flash Sale + 7% Klaim WA - Kode: ${PROMO_CODE})*:\n\n` +
-      `📋 *Rincian Booking Kuta & Bandara:*\n` +
-      `• Unit Motor: *${currentBike.name} (${currentBike.cc})*\n` +
-      `• Durasi Sewa Motor: *${typeLabel}*\n` +
-      `• Waktu Ambil: *${datePickupFormatted}*\n` +
-      `• Waktu Kembali: *${dateReturnFormatted}*\n` +
-      (chosenAddonList ? `• Layanan / Add-ons Dipilih:\n${chosenAddonList}\n` : '') +
-      `\n💰 *Perhitungan Harga Promo:* \n` +
-      `• Harga Normal Motor: ${formatRupiah(subtotalNormal)}\n` +
-      `• Diskon Total 17% (Motor): -${formatRupiah(discountAmount)}\n` +
-      (addonsTotal > 0 ? `• Total Add-ons: +${formatRupiah(addonsTotal)}\n` : '') +
-      `👉 *TOTAL BAYAR DI TEMPAT (COD): ${formatRupiah(finalTotalCOD)}*\n\n` +
-      `ℹ️ *Catatan:* Pengantaran gratis di Bandara Ngurah Rai & sekitarnya. (Luar area mengikuti tarif Gojek).\n\n` +
-      `Mohon konfirmasi ketersediaan unit. Terima kasih! 🙏`;
+    const msg = `${t('wa.calc.hello')}\n\n${t('wa.calc.intro', { code: PROMO_CODE })}\n\n` +
+      `${t('wa.calc.details')}\n` +
+      `${t('wa.calc.unit', { bike: currentBike.name, cc: currentBike.cc })}\n` +
+      `${t('wa.calc.duration', { duration: typeLabel })}\n` +
+      `${t('wa.calc.pickup', { time: datePickupFormatted })}\n` +
+      `${t('wa.calc.return', { time: dateReturnFormatted })}\n` +
+      (chosenAddonList ? `${t('wa.calc.addons')}\n${chosenAddonList}\n` : '') +
+      `\n${t('wa.calc.price')}\n` +
+      `${t('wa.calc.normal', { amount: formatRupiah(subtotalNormal) })}\n` +
+      `${t('wa.calc.discount', { amount: formatRupiah(discountAmount) })}\n` +
+      (addonsTotal > 0 ? `${t('wa.calc.addons_total', { amount: formatRupiah(addonsTotal) })}\n` : '') +
+      `${t('wa.calc.total', { amount: formatRupiah(finalTotalCOD) })}\n\n` +
+      `${t('wa.calc.note')}\n\n` +
+      `${t('wa.calc.close')}`;
 
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
   };
@@ -196,7 +198,7 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
         <div className="text-center space-y-1.5">
           <div className="inline-flex items-center gap-1.5 bg-blue-500/15 text-blue-700 dark:text-blue-300 px-3 py-1 rounded-full text-xs font-extrabold border border-blue-500/30">
             <Zap size={13} className="text-yellow-500 fill-yellow-500 animate-pulse" />
-            <span>Klaim Promo Diskon 17% (10% + 7% WA)</span>
+            <span>{t('calc.badge_17')}</span>
           </div>
           <h2 className="font-heading font-black text-2xl sm:text-3xl text-slate-900 dark:text-white tracking-tight">
             {t('calc.title')}
@@ -211,14 +213,14 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
           <div className="flex items-center justify-between gap-1 font-extrabold">
             <span className="flex items-center gap-1.5 text-yellow-300">
               <BadgeCheck size={16} fill="currentColor" className="text-blue-950" />
-              <span>TOTAL DISKON 17% SEWA MOTOR</span>
+              <span>{t('calc.banner_title_17')}</span>
             </span>
             <span className="bg-yellow-300 text-blue-950 text-[10px] px-2 py-0.5 rounded-full font-black animate-pulse">
               10% + 7% WA
             </span>
           </div>
           <p className="text-[11px] text-blue-100 leading-relaxed">
-            Dapatkan diskon 10% Flash Sale + diskon tambahan 7% saat klaim via WhatsApp! (1 Hari Sewa = Full 24 Jam).
+            {t('calc.banner_body_17')}
           </p>
         </div>
 
@@ -234,7 +236,7 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
               </label>
               <span className="text-[10px] font-black text-red-600 dark:text-red-400 bg-red-100 dark:bg-red-950/60 px-2 py-0.5 rounded-full flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>
-                Hemat 17% Hari Ini!
+                {t('calc.save_today')}
               </span>
             </div>
 
@@ -250,7 +252,7 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
                       : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
-                  {cat === 'All' ? t('calc.tab_all') : cat === 'Standard' ? 'Standard Matic' : 'Maxi / Premium'}
+                  {cat === 'All' ? t('calc.tab_all') : cat === 'Standard' ? t('calc.tab_standard_short') : t('calc.tab_premium_short')}
                 </button>
               ))}
             </div>
@@ -296,7 +298,7 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
                         <span className="text-[10px] font-extrabold text-blue-600 dark:text-blue-400">
                           {formatRupiah(discountedPrice)}
                         </span>
-                        <span className="text-[8px] text-slate-400 block">/24 jam (-17%)</span>
+                        <span className="text-[8px] text-slate-400 block">{t('calc.per_24h_discount')}</span>
                       </div>
                     </div>
                   </div>
@@ -327,10 +329,10 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
                   {rentalType === '24h' && <BadgeCheck size={14} className="text-blue-500" />}
                 </div>
                 <span className="text-[10px] text-slate-500 dark:text-slate-400 block">
-                  1 Hari = Full 24 Jam
+                  {t('calc.day_equals_24h')}
                 </span>
                 <span className="inline-block mt-1.5 bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-[9px] font-bold px-1.5 py-0.5 rounded">
-                  Paling Populer ⭐
+                  {t('calc.most_popular')}
                 </span>
               </button>
 
@@ -350,7 +352,7 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
                   {t('calc.type_sameday_sub')}
                 </span>
                 <span className="inline-block mt-1.5 bg-sky-100 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 text-[9px] font-bold px-1.5 py-0.5 rounded">
-                  Day Trip Kuta ⚡
+                  {t('calc.day_trip')}
                 </span>
               </button>
             </div>
@@ -360,10 +362,10 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
               <div className="flex items-center justify-between bg-slate-50 dark:bg-slate-800/60 p-3 rounded-2xl border border-slate-200 dark:border-slate-700">
                 <div>
                   <p className="text-xs font-bold text-slate-800 dark:text-slate-200">
-                    Jumlah Hari Sewa Motor:
+                    {t('calc.days_label_motor')}
                   </p>
                   <p className="text-[10px] text-blue-600 dark:text-blue-400 font-semibold">
-                    1 Hari sewa = 24 Jam Full terhitung dari jam serah terima
+                    {t('calc.days_help')}
                   </p>
                 </div>
                 
@@ -429,10 +431,10 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
             <div className="flex items-center justify-between">
               <label className="text-xs font-black uppercase tracking-wider text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                 <span className="w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px]">4</span>
-                Layanan & Add-on Diskon (Titip Koper, Shower & SIM Card)
+                {t('calc.addons_heading')}
               </label>
               <span className="text-[10px] text-blue-700 dark:text-blue-300 font-bold bg-blue-100 dark:bg-blue-950/60 px-2 py-0.5 rounded">
-                PT ASA Facility
+                {t('calc.facility_badge')}
               </span>
             </div>
 
@@ -466,7 +468,7 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
                               {item.id === 'titip_koper' && <Luggage size={14} className="text-blue-600" />}
                               {item.id === 'mandi_shower' && <ShowerHead size={14} className="text-sky-500" />}
                               {item.id === 'simcard_telkomsel' && <Wifi size={14} className="text-amber-500" />}
-                              {isEn ? item.titleEn : item.titleId}
+                              {loc(language, item.title)}
                             </p>
                             {item.isPopular && (
                               <span className="bg-emerald-500 text-white text-[8px] font-black px-1.5 py-0.2 rounded-full">
@@ -475,7 +477,7 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
                             )}
                           </div>
                           <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">
-                            {isEn ? item.noteEn : item.noteId}
+                            {loc(language, item.note)}
                           </p>
                         </div>
                       </div>
@@ -483,7 +485,7 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
                       <div className="text-right shrink-0">
                         {item.priceDiscounted === 0 ? (
                           <span className="text-xs font-black text-emerald-600 dark:text-emerald-400 bg-emerald-100 dark:bg-emerald-950/60 px-2 py-0.5 rounded">
-                            GRATIS
+                            {t('calc.free')}
                           </span>
                         ) : (
                           <>
@@ -492,7 +494,7 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
                             </span>
                             <span className="text-xs font-black text-blue-600 dark:text-blue-400">
                               {formatRupiah(item.priceDiscounted)}
-                              <span className="text-[9px] font-normal text-slate-400">{item.unit}</span>
+                              <span className="text-[9px] font-normal text-slate-400">{loc(language, item.unitI18n)}</span>
                             </span>
                           </>
                         )}
@@ -506,7 +508,7 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
                         {/* Stepper 1: Jumlah Koper */}
                         <div className="flex items-center justify-between text-xs">
                           <span className="font-bold text-slate-800 dark:text-slate-200">
-                            Jumlah Koper:
+                            {t('calc.luggage_count')}
                           </span>
                           <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-300 dark:border-slate-700">
                             <button
@@ -533,10 +535,10 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
                         <div className="flex items-center justify-between text-xs pt-1 border-t border-slate-100 dark:border-slate-800">
                           <div>
                             <span className="font-bold text-slate-800 dark:text-slate-200 block">
-                              Jumlah Hari Titip Koper:
+                              {t('calc.luggage_days')}
                             </span>
                             <span className="text-[9px] text-slate-400">
-                              Terpisah dari durasi sewa motor
+                              {t('calc.luggage_days_help')}
                             </span>
                           </div>
                           <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-300 dark:border-slate-700">
@@ -562,9 +564,9 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
 
                         {/* Total Koper Calculation Display */}
                         <div className="pt-1 text-right text-[11px] font-extrabold text-blue-600 dark:text-blue-400">
-                          Subtotal Koper: {formatRupiah(56000 * luggageCount * luggageDays)}{' '}
+                          {t('calc.luggage_subtotal')} {formatRupiah(56000 * luggageCount * luggageDays)}{' '}
                           <span className="text-[9px] font-normal text-slate-500">
-                            (Rp 56.000 x {luggageCount} koper x {luggageDays} hari - Diskon 20%)
+                            {t('calc.luggage_formula', { count: luggageCount, days: luggageDays })}
                           </span>
                         </div>
 
@@ -575,7 +577,7 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
                     {isChecked && item.id === 'mandi_shower' && (
                       <div className="pt-2 border-t border-blue-200/60 dark:border-blue-900/60 flex items-center justify-between text-xs bg-white/70 dark:bg-slate-900/70 p-2 rounded-xl">
                         <span className="font-bold text-slate-800 dark:text-slate-200">
-                          Jumlah Orang (Shower):
+                          {t('calc.shower_count')}
                         </span>
                         <div className="flex items-center gap-2">
                           <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-300 dark:border-slate-700">
@@ -598,7 +600,7 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
                             </button>
                           </div>
                           <span className="text-[10px] font-extrabold text-sky-600 dark:text-sky-400">
-                            = {formatRupiah(54000 * showerCount)} (Diskon 10%)
+                            = {formatRupiah(54000 * showerCount)} {t('calc.shower_discount')}
                           </span>
                         </div>
                       </div>
@@ -608,7 +610,7 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
                     {isChecked && item.id === 'simcard_telkomsel' && (
                       <div className="pt-2 border-t border-blue-200/60 dark:border-blue-900/60 flex items-center justify-between text-xs bg-white/70 dark:bg-slate-900/70 p-2 rounded-xl">
                         <span className="font-bold text-slate-800 dark:text-slate-200">
-                          Jumlah SIM Card (21GB):
+                          {t('calc.sim_count')}
                         </span>
                         <div className="flex items-center gap-2">
                           <div className="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg border border-slate-300 dark:border-slate-700">
@@ -646,7 +648,7 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
             <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 p-2.5 rounded-xl flex items-start gap-2 text-[11px] text-amber-900 dark:text-amber-200">
               <Info size={15} className="text-amber-600 shrink-0 mt-0.5" />
               <p className="leading-tight font-medium">
-                {GOJEK_RATE_NOTE}
+                {t('gojek.note')}
               </p>
             </div>
           </div>
@@ -659,38 +661,38 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
               <div className="flex items-center gap-1.5">
                 <Sparkles size={14} className="text-sky-400" />
                 <span className="font-heading font-black text-sm tracking-wide text-sky-300">
-                  Rincian Invoice ASA Kuta & Diskon 17%
+                  {t('calc.invoice_title')}
                 </span>
               </div>
               <span className="bg-yellow-300 text-blue-950 text-[10px] font-black px-2 py-0.5 rounded-full flex items-center gap-1 animate-pulse">
-                <Tag size={10} fill="currentColor" /> DISKON 17% AKTIF
+                <Tag size={10} fill="currentColor" /> {t('calc.discount_active')}
               </span>
             </div>
 
             <div className="space-y-1.5 text-xs">
               <div className="flex justify-between text-slate-300">
-                <span>Unit Motor Dipilih:</span>
+                <span>{t('calc.unit_selected')}</span>
                 <span className="font-bold text-white">{currentBike.name}</span>
               </div>
               <div className="flex justify-between text-slate-300">
-                <span>Durasi Sewa Motor:</span>
+                <span>{t('calc.duration_motor')}</span>
                 <span className="font-bold text-white">
-                  {rentalType === '24h' ? `${days} Hari (24 Jam Full)` : 'Same Day (Max 8 Jam)'}
+                  {rentalType === '24h' ? t('calc.duration_24h', { n: days }) : t('calc.duration_sameday')}
                 </span>
               </div>
               <div className="flex justify-between text-slate-400">
-                <span>Harga Normal Motor:</span>
+                <span>{t('calc.price_normal')}</span>
                 <span className="line-through">{formatRupiah(subtotalNormal)}</span>
               </div>
               
               <div className="flex justify-between text-sky-400 font-bold bg-blue-950/40 border border-blue-800/60 p-2 rounded-xl">
-                <span>Potongan Diskon Total 17% (10% + 7% WA):</span>
+                <span>{t('calc.discount_17')}</span>
                 <span>-{formatRupiah(discountAmount)}</span>
               </div>
 
               {addonsTotal > 0 && (
                 <div className="flex justify-between text-yellow-300">
-                  <span>Total Layanan / Add-ons:</span>
+                  <span>{t('calc.addons_total_live')}</span>
                   <span>+{formatRupiah(addonsTotal)}</span>
                 </div>
               )}
@@ -703,7 +705,7 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
                   {t('calc.final_total')}
                 </span>
                 <span className="text-[10px] text-sky-400 font-medium">
-                  🎉 Anda hemat <span className="font-bold underline">{formatRupiah(discountAmount)}</span> (Diskon 17%)
+                  {t('calc.save_17', { amount: formatRupiah(discountAmount) })}
                 </span>
               </div>
               <div className="text-right">
@@ -719,11 +721,11 @@ const Calculator: React.FC<CalculatorProps> = ({ selectedBikeId, onBikeChange })
               className="w-full btn-shimmer bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-700 hover:to-sky-700 text-white font-heading font-black text-base py-3.5 px-4 rounded-xl shadow-glow-blue transform active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer mt-2"
             >
               <MessageCircle size={20} fill="currentColor" />
-              <span>KLAIM DISKON 17% & PESAN VIA WA</span>
+              <span>{t('calc.book_17')}</span>
             </button>
 
             <p className="text-[10px] text-slate-400 text-center leading-tight">
-              🔒 Garansi Unit Siap Pakai · PT ASA Resmi · Respon Cepat 08.00-21.00 · Bayar di Tempat
+              {t('calc.guarantee_live')}
             </p>
           </div>
 

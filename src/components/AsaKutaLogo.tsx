@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLanguage } from '../context/LanguageContext';
 
 interface AsaKutaLogoProps {
   className?: string;
@@ -6,10 +7,11 @@ interface AsaKutaLogoProps {
 }
 
 export const AsaKutaLogo: React.FC<AsaKutaLogoProps> = ({ className = "h-10 w-auto" }) => {
+  const { t } = useLanguage();
   return (
     <img 
       src="https://i.ibb.co.com/yHyFhty/Chat-GPT-Image-28-Agu-2026-10-20-26.png" 
-      alt="Logo ASA Rental Motor Kuta" 
+      alt={t('logo.alt')} 
       className={`${className} object-contain transition-transform`}
       loading="eager"
     />

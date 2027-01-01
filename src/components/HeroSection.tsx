@@ -3,7 +3,7 @@ import {
   Star, Zap, ShieldCheck, MapPin, CheckCircle2, 
   Fuel, Smartphone, ArrowRight, Flame, HeartHandshake, Clock
 } from 'lucide-react';
-import { FLEET_DATA, WHATSAPP_NUMBER, OPERATING_HOURS, PROMO_CODE } from '../constants';
+import { FLEET_DATA, WHATSAPP_NUMBER, PROMO_CODE } from '../constants';
 import { useLanguage } from '../context/LanguageContext';
 
 interface HeroSectionProps {
@@ -117,7 +117,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ onSelectBike }) => {
             </button>
 
             <a
-              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Halo ASA Rental Kuta, saya mau sewa motor untuk area Kuta/Legian/Seminyak dan klaim diskon 10% (Kode: ${PROMO_CODE}).`)}`}
+              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t('wa.hero', { code: PROMO_CODE }))}`}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-xs py-2.5 px-4 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-center gap-2 transition-all active:scale-95"
@@ -130,26 +130,26 @@ const HeroSection: React.FC<HeroSectionProps> = ({ onSelectBike }) => {
           {/* Operating Hours Banner */}
           <div className="bg-slate-50 dark:bg-slate-800/50 p-2 rounded-xl border border-slate-100 dark:border-slate-800 flex items-center justify-center gap-1.5 text-[11px] text-slate-600 dark:text-slate-300 font-semibold">
             <Clock size={12} className="text-blue-500" />
-            <span>{OPERATING_HOURS}</span>
+            <span>{t('hours.operating')}</span>
           </div>
 
           {/* Trust Value Points Grid */}
           <div className="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-700 dark:text-slate-300">
             <div className="flex items-center gap-1.5 p-1.5 rounded-lg bg-blue-50/50 dark:bg-blue-950/20 font-medium">
               <CheckCircle2 size={13} className="text-blue-500 shrink-0" />
-              <span className="truncate">Gratis Antar Bandara & Sekitarnya</span>
+              <span className="truncate">{t('hero.benefit_airport')}</span>
             </div>
             <div className="flex items-center gap-1.5 p-1.5 rounded-lg bg-blue-50/50 dark:bg-blue-950/20 font-medium">
               <Clock size={13} className="text-sky-500 shrink-0" />
-              <span className="truncate">1 Hari Sewa = 24 Jam Full</span>
+              <span className="truncate">{t('hero.benefit_24h')}</span>
             </div>
             <div className="flex items-center gap-1.5 p-1.5 rounded-lg bg-blue-50/50 dark:bg-blue-950/20 font-medium">
               <MapPin size={13} className="text-amber-500 shrink-0" />
-              <span className="truncate">100m dr Pintu Keluar Bandara</span>
+              <span className="truncate">{t('hero.benefit_distance')}</span>
             </div>
             <div className="flex items-center gap-1.5 p-1.5 rounded-lg bg-blue-50/50 dark:bg-blue-950/20 font-medium">
               <ShieldCheck size={13} className="text-emerald-500 shrink-0" />
-              <span className="truncate">PT ASA Resmi & CS English Speaking</span>
+              <span className="truncate">{t('hero.benefit_legal')}</span>
             </div>
           </div>
         </div>
@@ -160,14 +160,14 @@ const HeroSection: React.FC<HeroSectionProps> = ({ onSelectBike }) => {
             <div className="flex items-center gap-1.5">
               <Flame size={14} className="text-blue-500 fill-blue-500" />
               <span className="font-heading font-extrabold text-xs text-slate-900 dark:text-white">
-                Paling Laris di Kuta Bali
+                {t('hero.bestsellers')}
               </span>
             </div>
             <button
               onClick={scrollToFleet}
               className="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-0.5"
             >
-              Lihat Semua <ArrowRight size={11} />
+              {t('hero.see_all')} <ArrowRight size={11} />
             </button>
           </div>
 
@@ -183,7 +183,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ onSelectBike }) => {
                 >
                   {bike.stockLeft <= 2 && (
                     <span className="absolute top-1.5 left-1.5 bg-red-500 text-white text-[8px] font-black px-1.5 py-0.2 rounded-full">
-                      Sisa {bike.stockLeft}
+                      {t('hero.stock_left', { n: bike.stockLeft })}
                     </span>
                   )}
                   <div className="w-16 h-16 flex items-center justify-center p-1 my-1">
@@ -206,7 +206,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ onSelectBike }) => {
                     </span>
                   </div>
                   <span className="text-[8px] text-blue-700 dark:text-blue-300 font-bold bg-blue-100 dark:bg-blue-950/60 px-1.5 py-0.5 rounded mt-1">
-                    Diskon 10%
+                    {t('hero.discount_10')}
                   </span>
                 </div>
               );

@@ -14,8 +14,6 @@ import LocationSection from './components/LocationSection';
 import FaqSection from './components/FaqSection';
 import BottomNav from './components/BottomNav';
 import { AsaKutaLogo } from './components/AsaKutaLogo';
-import { BRAND_NAME, OFFICE_NAME, OPERATING_HOURS } from './constants';
-
 const MainContent: React.FC = () => {
   const { t } = useLanguage();
   const [selectedBikeId, setSelectedBikeId] = useState<string>('1');
@@ -77,7 +75,7 @@ const MainContent: React.FC = () => {
             {t('footer.tagline')}
           </p>
           <p className="text-sky-400 text-[10px] font-semibold">
-            {OFFICE_NAME} · {OPERATING_HOURS}
+            {t('office.name')} · {t('hours.operating')}
           </p>
           <p className="text-slate-500 text-[10px]">
             {t('footer.copyright')}

@@ -5,7 +5,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { Language } from '../types';
 
 const TopHeader: React.FC = () => {
-  const { language, setLanguage } = useLanguage();
+  const { language, setLanguage, t } = useLanguage();
   const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
@@ -46,7 +46,7 @@ const TopHeader: React.FC = () => {
           {/* Free Hotel Delivery Pill */}
           <span className="hidden sm:inline-flex items-center gap-1 bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800/60 text-blue-700 dark:text-blue-300 text-[10px] font-extrabold px-2.5 py-1 rounded-full">
             <MapPin size={11} className="text-blue-600 dark:text-blue-400" />
-            Gratis Antar Hotel Kuta
+            {t('header.delivery_pill')}
           </span>
 
           {/* Language Selector */}
@@ -56,7 +56,7 @@ const TopHeader: React.FC = () => {
               value={language}
               onChange={(e) => setLanguage(e.target.value as Language)}
               className="bg-transparent text-xs font-bold text-slate-700 dark:text-slate-200 outline-none border-none cursor-pointer pr-1"
-              aria-label="Select Language"
+              aria-label={t('header.select_language')}
             >
               <option value="id" className="text-slate-900 bg-white dark:bg-slate-900">🇮🇩 ID</option>
               <option value="en" className="text-slate-900 bg-white dark:bg-slate-900">🇬🇧 EN</option>
@@ -69,8 +69,8 @@ const TopHeader: React.FC = () => {
           <button
             onClick={toggleTheme}
             className="p-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-blue-400 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition-all active:scale-90"
-            aria-label="Toggle Dark Mode"
-            title="Toggle Dark Mode"
+            aria-label={t('header.toggle_theme')}
+            title={t('header.toggle_theme')}
           >
             {isDark ? <Sun size={16} /> : <Moon size={16} />}
           </button>
