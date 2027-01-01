@@ -116,6 +116,23 @@
         animation: shimmer 3.5s infinite;
       }
     </style>
+    <!-- Google Ads AW-17671173459 (otorentbali) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17671173459"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'AW-17671173459');
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        var u;
+        try { u = new URL(a.href, location.href); } catch (err) { return; }
+        if (u.hostname === 'wa.me' || u.hostname === 'api.whatsapp.com') {
+          gtag('event', 'conversion', {'send_to': 'AW-17671173459/C332CJXFjModENPqoupB', 'transport_type': 'beacon'});
+        }
+      }, true);
+    </script>
   </head>
   <body class="bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased min-h-screen transition-colors duration-300">
     <div id="root"></div>
